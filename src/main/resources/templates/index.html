@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/base}"
+      lang="pt-BR">
+<head>
+    <title>Início</title>
+</head>
+<body>
+<div layout:fragment="content">
+
+    <div class="text-center my-5">
+        <i class="bi bi-book-half display-1 text-primary"></i>
+        <h1 class="mt-3">Locasaber</h1>
+        <p class="lead text-muted">Sistema de gerenciamento de empréstimos de livros</p>
+    </div>
+
+    <div class="row g-4 justify-content-center">
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm border-0">
+                <div class="card-body text-center p-4">
+                    <i class="bi bi-journals display-4 text-primary mb-3"></i>
+                    <h5 class="card-title">Livros</h5>
+                    <p class="card-text text-muted">Cadastre e gerencie o acervo de livros e seus exemplares.</p>
+                    <a th:href="@{/livros}" class="btn btn-primary">
+                        <i class="bi bi-arrow-right me-1"></i>Acessar
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm border-0">
+                <div class="card-body text-center p-4">
+                    <i class="bi bi-people display-4 text-success mb-3"></i>
+                    <h5 class="card-title">Usuários</h5>
+                    <p class="card-text text-muted">Gerencie os usuários que podem realizar empréstimos.</p>
+                    <a th:href="@{/usuarios}" class="btn btn-success">
+                        <i class="bi bi-arrow-right me-1"></i>Acessar
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm border-0">
+                <div class="card-body text-center p-4">
+                    <i class="bi bi-arrow-left-right display-4 text-warning mb-3"></i>
+                    <h5 class="card-title">Empréstimos</h5>
+                    <p class="card-text text-muted">Registre empréstimos e devoluções de livros.</p>
+                    <a th:href="@{/emprestimos}" class="btn btn-warning">
+                        <i class="bi bi-arrow-right me-1"></i>Acessar
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+</body>
+</html>

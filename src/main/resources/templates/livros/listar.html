@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/base}"
+      lang="pt-BR">
+<head>
+    <title>Livros</title>
+</head>
+<body>
+<div layout:fragment="content">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2><i class="bi bi-journals me-2"></i>Livros</h2>
+        <a th:href="@{/livros/novo}" class="btn btn-primary">
+            <i class="bi bi-plus-lg me-1"></i>Novo Livro
+        </a>
+    </div>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+            <form th:action="@{/livros}" method="get" class="row g-2">
+                <div class="col-md-9">
+                    <input type="text" name="busca" class="form-control"
+                           placeholder="Buscar por título ou autor..."
+                           th:value="${busca}">
+                </div>
+                <div class="col-md-3 d-grid">
+                    <button type="submit" class="btn btn-outline-primary">
+                        <i class="bi bi-search me-1"></i>Buscar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>#</th>
+                        <th>Título</th>
+                        <th>Autor</th>
+                        <th>Categoria</th>
+                        <th>Status</th>
+                        <th class="text-center">Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:if="${#lists.isEmpty(livros)}">
+                        <td colspan="6" class="text-center text-muted py-4">Nenhum livro encontrado.</td>
+                    </tr>
+                    <tr th:each="livro : ${livros}">
+                        <td th:text="${livro.codigo}"></td>
+                        <td th:text="${livro.titulo}"></td>
+                        <td th:text="${livro.autor}"></td>
+                        <td th:text="${livro.categoria}"></td>
+                        <td>
+                            <span th:text="${livro.status.descricao}"
+                                  th:classappend="${livro.status.name() == 'ATIVO'} ? 'badge bg-success' : 'badge bg-secondary'">
+                            </span>
+                        </td>
+                        <td class="text-center">
+                            <a th:href="@{/livros/{c}/exemplares(c=${livro.codigo})}"
+                               class="btn btn-sm btn-outline-info me-1" title="Exemplares">
+                                <i class="bi bi-copy"></i>
+                            </a>
+                            <a th:href="@{/livros/{c}/editar(c=${livro.codigo})}"
+                               class="btn btn-sm btn-outline-warning me-1" title="Editar">
+                                <i class="bi bi-pencil"></i>
+                            </a>
+                            <form th:action="@{/livros/{c}/status(c=${livro.codigo})}"
+                                  method="post" class="d-inline">
+                                <input type="hidden" name="_method" value="PUT">
+                                <button type="submit" class="btn btn-sm btn-outline-secondary" title="Alternar status">
+                                    <i class="bi bi-toggle-on"></i>
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+</body>
+</html>

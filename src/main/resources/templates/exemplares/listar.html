@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/base}"
+      lang="pt-BR">
+<head>
+    <title th:text="'Exemplares — ' + ${livro.titulo}">Exemplares</title>
+</head>
+<body>
+<div layout:fragment="content">
+
+    <div class="d-flex align-items-center mb-2">
+        <a th:href="@{/livros}" class="btn btn-outline-secondary me-3">
+            <i class="bi bi-arrow-left"></i>
+        </a>
+        <div>
+            <h2 class="mb-0">Exemplares</h2>
+            <small class="text-muted" th:text="${livro.titulo} + ' — ' + ${livro.autor}"></small>
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-end mb-4">
+        <a th:href="@{/livros/{c}/exemplares/novo(c=${livro.codigo})}" class="btn btn-primary">
+            <i class="bi bi-plus-lg me-1"></i>Adicionar Exemplar
+        </a>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>#</th>
+                        <th>Status</th>
+                        <th class="text-center">Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:if="${#lists.isEmpty(exemplares)}">
+                        <td colspan="3" class="text-center text-muted py-4">
+                            Nenhum exemplar cadastrado para este livro.
+                        </td>
+                    </tr>
+                    <tr th:each="exemplar : ${exemplares}">
+                        <td th:text="${exemplar.codigo}"></td>
+                        <td>
+                            <span th:text="${exemplar.status.descricao}"
+                                  th:classappend="${exemplar.status.name() == 'ATIVO'} ? 'badge bg-success' : 'badge bg-secondary'">
+                            </span>
+                        </td>
+                        <td class="text-center">
+                            <a th:href="@{/livros/{l}/exemplares/{e}/editar(l=${livro.codigo},e=${exemplar.codigo})}"
+                               class="btn btn-sm btn-outline-warning me-1" title="Editar">
+                                <i class="bi bi-pencil"></i>
+                            </a>
+                            <form th:action="@{/livros/{l}/exemplares/{e}/status(l=${livro.codigo},e=${exemplar.codigo})}"
+                                  method="post" class="d-inline">
+                                <input type="hidden" name="_method" value="PUT">
+                                <button type="submit" class="btn btn-sm btn-outline-secondary" title="Alternar status">
+                                    <i class="bi bi-toggle-on"></i>
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+</body>
+</html>
