@@ -45,7 +45,7 @@
                         <td th:text="${exemplar.codigo}"></td>
                         <td>
                             <span th:text="${exemplar.status.descricao}"
-                                  th:classappend="${exemplar.status.name() == 'ATIVO'} ? 'badge bg-success' : 'badge bg-secondary'">
+                                  th:classappend="${exemplar.status.name() == 'DISPONIVEL'} ? 'badge bg-success' : (${exemplar.status.name() == 'EMPRESTADO'} ? 'badge bg-warning text-dark' : 'badge bg-secondary')">
                             </span>
                         </td>
                         <td class="text-center">

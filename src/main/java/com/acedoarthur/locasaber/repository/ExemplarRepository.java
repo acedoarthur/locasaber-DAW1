@@ -15,8 +15,7 @@ public interface ExemplarRepository extends JpaRepository<Exemplar, Long> {
 
 	@Query("""
 			SELECT ex FROM Exemplar ex JOIN FETCH ex.livro
-			WHERE ex.status = 'ATIVO'
-			  AND ex NOT IN (SELECT e.exemplar FROM Emprestimo e WHERE e.status = 'ATIVO')
+			WHERE ex.status = 'DISPONIVEL'
 			ORDER BY ex.livro.titulo
 			""")
 	List<Exemplar> findDisponiveis();

@@ -32,7 +32,7 @@ public class Exemplar implements Serializable {
 	@JoinColumn(name = "codigo_livro")
 	private Livro livro;
 	@Enumerated(EnumType.STRING)
-	private Status status = Status.ATIVO;
+	private StatusExemplar status = StatusExemplar.DISPONIVEL;
 
 	public Long getCodigo() {
 		return codigo;
@@ -50,11 +50,11 @@ public class Exemplar implements Serializable {
 		this.livro = livro;
 	}
 
-	public Status getStatus() {
+	public StatusExemplar getStatus() {
 		return status;
 	}
 
-	public void setStatus(Status status) {
+	public void setStatus(StatusExemplar status) {
 		this.status = status;
 	}
 

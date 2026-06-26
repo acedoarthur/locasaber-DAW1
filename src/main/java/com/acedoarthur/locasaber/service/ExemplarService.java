@@ -7,7 +7,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.acedoarthur.locasaber.model.Exemplar;
 import com.acedoarthur.locasaber.model.Livro;
-import com.acedoarthur.locasaber.model.Status;
+import com.acedoarthur.locasaber.model.StatusExemplar;
 import com.acedoarthur.locasaber.repository.ExemplarRepository;
 
 @Service
@@ -42,6 +42,7 @@ public class ExemplarService {
 
 	public void alternarStatus(Long codigo) {
 		Exemplar exemplar = buscarPorCodigo(codigo);
-		exemplar.setStatus(exemplar.getStatus() == Status.ATIVO ? Status.INATIVO : Status.ATIVO);
+		exemplar.setStatus(
+				exemplar.getStatus() == StatusExemplar.INATIVO ? StatusExemplar.DISPONIVEL : StatusExemplar.INATIVO);
 	}
 }

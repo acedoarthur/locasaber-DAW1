@@ -6,7 +6,7 @@ INSERT INTO papel (codigo, nome) VALUES (nextval('papel_codigo_seq'), 'ROLE_OPER
 -- {bcrypt} da senha "admin123"
 INSERT INTO usuario (codigo, nome, email, senha, nome_usuario, ativo)
 VALUES (nextval('usuario_codigo_seq'), 'Administrador', 'admin@locasaber.com',
-        '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy',
+        '$2a$10$7nK6igV1J/WLe7k3Gw92QObSAQGVyX5x.xdHvavAy.cgdqSpIHyKK',
         'admin', TRUE);
 
 -- Vincula admin ao papel ROLE_ADMIN (codigo 1)

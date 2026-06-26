@@ -100,6 +100,18 @@
 			<scope>runtime</scope>
 		</dependency>
 
+		<!-- Spring Security -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-security</artifactId>
+		</dependency>
+
+		<!-- Integração Thymeleaf + Spring Security (sec:authorize, etc.) -->
+		<dependency>
+			<groupId>org.thymeleaf.extras</groupId>
+			<artifactId>thymeleaf-extras-springsecurity6</artifactId>
+		</dependency>
+
 		<!-- Adiciona dependências para facilitar o desenvolvimento -->
 		<dependency>
 			<groupId>org.springframework.boot</groupId>

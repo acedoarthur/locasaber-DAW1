@@ -8,16 +8,20 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.acedoarthur.locasaber.model.Emprestimo;
 import com.acedoarthur.locasaber.model.StatusEmprestimo;
+import com.acedoarthur.locasaber.model.StatusExemplar;
 import com.acedoarthur.locasaber.repository.EmprestimoRepository;
+import com.acedoarthur.locasaber.repository.ExemplarRepository;
 
 @Service
 @Transactional
 public class EmprestimoService {
 
 	private final EmprestimoRepository emprestimoRepository;
+	private final ExemplarRepository exemplarRepository;
 
-	public EmprestimoService(EmprestimoRepository emprestimoRepository) {
+	public EmprestimoService(EmprestimoRepository emprestimoRepository, ExemplarRepository exemplarRepository) {
 		this.emprestimoRepository = emprestimoRepository;
+		this.exemplarRepository = exemplarRepository;
 	}
 
 	@Transactional(readOnly = true)
@@ -35,12 +39,21 @@ public class EmprestimoService {
 		if (emprestimo.getDataEmprestimo() == null) {
 			emprestimo.setDataEmprestimo(LocalDate.now());
 		}
-		return emprestimoRepository.save(emprestimo);
+		Emprestimo salvo = emprestimoRepository.save(emprestimo);
+		exemplarRepository.findById(salvo.getExemplar().getCodigo())
+				.ifPresent(ex -> ex.setStatus(StatusExemplar.EMPRESTADO));
+		return salvo;
 	}
 
 	public void finalizar(Long codigo) {
 		Emprestimo emprestimo = buscarPorCodigo(codigo);
 		emprestimo.setStatus(StatusEmprestimo.FINALIZADO);
 		emprestimo.setDataDevolucao(LocalDate.now());
+		emprestimo.getExemplar().setStatus(StatusExemplar.DISPONIVEL);
+	}
+
+	@Transactional(readOnly = true)
+	public List<Emprestimo> listarPorUsuario(Long codigoUsuario) {
+		return emprestimoRepository.findByUsuario(codigoUsuario);
 	}
 }

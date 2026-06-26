@@ -12,7 +12,7 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.acedoarthur.locasaber.model.Exemplar;
 import com.acedoarthur.locasaber.model.Livro;
-import com.acedoarthur.locasaber.model.Status;
+import com.acedoarthur.locasaber.model.StatusExemplar;
 import com.acedoarthur.locasaber.service.ExemplarService;
 import com.acedoarthur.locasaber.service.LivroService;
 
@@ -41,7 +41,7 @@ public class ExemplarController {
 		Livro livro = livroService.buscarPorCodigo(codigoLivro);
 		model.addAttribute("livro", livro);
 		model.addAttribute("exemplar", new Exemplar());
-		model.addAttribute("statusOpcoes", Status.values());
+		model.addAttribute("statusOpcoes", StatusExemplar.values());
 		return "exemplares/formulario";
 	}
 
@@ -58,7 +58,7 @@ public class ExemplarController {
 	public String editar(@PathVariable Long codigoLivro, @PathVariable Long codigo, Model model) {
 		model.addAttribute("livro", livroService.buscarPorCodigo(codigoLivro));
 		model.addAttribute("exemplar", exemplarService.buscarPorCodigo(codigo));
-		model.addAttribute("statusOpcoes", Status.values());
+		model.addAttribute("statusOpcoes", StatusExemplar.values());
 		return "exemplares/formulario";
 	}
 
