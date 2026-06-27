@@ -25,7 +25,7 @@ public class UsuarioService {
 
 	@Transactional(readOnly = true)
 	public List<Usuario> listarAtivos() {
-		return usuarioRepository.findAtivos();
+		return usuarioRepository.findByAtivoTrue();
 	}
 
 	@Transactional(readOnly = true)
