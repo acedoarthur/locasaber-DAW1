@@ -38,6 +38,7 @@ public class SecurityConfig {
             .authenticationProvider(authenticationProvider())
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers("/login", "/css/**", "/js/**", "/images/**").permitAll()
+                .requestMatchers("/relatorios/**").hasRole("ADMIN")
                 .requestMatchers(HttpMethod.GET, "/usuarios/novo").hasRole("ADMIN")
                 .requestMatchers(HttpMethod.POST, "/usuarios").hasRole("ADMIN")
                 .anyRequest().authenticated()
